@@ -9,7 +9,8 @@ import {
   Bot, 
   CheckCircle, 
   Eye,
-  MessageSquareCode
+  MessageSquareCode,
+  Clock
 } from 'lucide-react';
 import { projectsData, personalInfo } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
@@ -19,6 +20,12 @@ export default function Projects() {
 
   // Gradient visuals for the project cards
   const projectThumbnails = {
+    "chronotriage-ai": {
+      gradient: "from-indigo-600 via-violet-600 to-cyan-500",
+      icon: Clock,
+      accentText: "Deadline Triage OS",
+      tag: "Live Flagship"
+    },
     "portfolio-website": {
       gradient: "from-brand-600 via-teal-600 to-cyan-500",
       icon: Laptop,
@@ -70,7 +77,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        {/* Project Cards Grid - Balanced 2x2 layout */}
+        {/* Project Cards Grid - Flagship spans full width on odd counts */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projectsData.map((project, index) => {
             const thumb = projectThumbnails[project.id] || {
@@ -80,6 +87,7 @@ export default function Projects() {
               tag: "Engineering"
             };
             const Icon = thumb.icon;
+            const isFeaturedSpan = projectsData.length % 2 === 1 && index === 0;
 
             return (
               <motion.div
@@ -89,7 +97,7 @@ export default function Projects() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -8 }}
-                className="group flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                className={`group flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden ${isFeaturedSpan ? 'md:col-span-2' : ''}`}
               >
                 <div>
                   {/* Browser Chrome Header Mockup */}
@@ -99,7 +107,7 @@ export default function Projects() {
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
                     </div>
-                    <div className="px-2.5 py-0.5 rounded-md bg-white/10 dark:bg-slate-800/80 text-[10px] font-mono text-slate-300 truncate max-w-[170px] flex items-center gap-1">
+                    <div className="px-2.5 py-0.5 rounded-md bg-white/10 dark:bg-slate-800/80 text-[10px] font-mono text-slate-300 truncate max-w-[220px] flex items-center gap-1">
                       <span className="text-emerald-400">https://</span>
                       <span>deepak/{project.id}</span>
                     </div>

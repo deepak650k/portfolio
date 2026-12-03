@@ -112,6 +112,24 @@ export const skillsData = [
 
 export const projectsData = [
   {
+    id: "chronotriage-ai",
+    title: "ChronoTriage AI",
+    category: "Full-Stack & AI Productivity",
+    shortDescription: "A calm deadline & priority calendar for students featuring deterministic task triage, 4-week workload forecasting, voice briefing & chatbot assistant, and passwordless OTP persistence.",
+    fullDescription: "Built and deployed end-to-end as a production Next.js application to help students balance deadlines without burnout. Automatically triages tasks into Must Do, Schedule Later, and Safe to Skip buckets, enforces customizable per-week and per-day study hour limits with a live dashboard pacing meter, includes a Web Speech API voice briefing player and ChronoBot Voice Assistant, and supports stateless HMAC email OTP auth plus JSON backup export/import.",
+    technologies: ["Next.js 16", "React", "TypeScript", "Tailwind CSS", "Web Speech API", "Zod", "Vitest"],
+    featured: true,
+    github: "https://github.com/deepak650k/chronotriage-ai",
+    demo: "https://chronotriage-ai.vercel.app",
+    metrics: "71 Automated Tests • Voice Assistant • Zero-Cost Serverless Architecture",
+    features: [
+      "Deterministic Must Do, Schedule Later & Safe to Skip deadline triage with 4-week workload forecasting",
+      "Customizable per-week, weekday, and date-specific study hour limits with real-time Dashboard pacing",
+      "ChronoBot Voice Assistant, voice task dictation, and speed/voice-selectable schedule briefings",
+      "Stateless 6-digit email OTP verification, profile persistence, and full JSON backup export/import"
+    ]
+  },
+  {
     id: "portfolio-website",
     title: "Personal Portfolio Website",
     category: "Web Development",
