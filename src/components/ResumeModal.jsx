@@ -25,6 +25,8 @@ export default function ResumeModal({ isOpen, onClose }) {
       '[class*="bpModal"]',
       '#bp-web-widget-container',
       '#bp-web-widget',
+      '#fab-root',
+      '#message-preview-root',
       '.bp-widget-web',
       '.bpw-widget',
       '.bp-widget',

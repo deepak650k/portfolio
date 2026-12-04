@@ -13,6 +13,7 @@ import WelcomeAnimation from './components/WelcomeAnimation';
 import ResumeModal from './components/ResumeModal';
 
 import { useTheme } from './context/ThemeContext';
+import { BOTPRESS_IDS, getBotpressConfiguration } from './utils/botpressTheme';
 
 export default function App() {
   const { darkMode, setDarkMode } = useTheme();
@@ -41,23 +42,19 @@ export default function App() {
     document.body.classList.toggle('welcome-active', showWelcome);
   }, [showWelcome]);
 
-  // Load DEONIKA after the welcome screen finishes
+  // Load DEONIKA with Apple-aligned theme after the welcome screen finishes
   useEffect(() => {
     if (showWelcome) return;
 
-    const configUrl =
-      'https://files.bpcontent.cloud/2026/10/14/16/20261014164838-W6FTKTBM.js';
-
-    if (document.getElementById('botpress-config-script')) return;
-
-    const loadConfig = () => {
-      if (document.getElementById('botpress-config-script')) return;
-
-      const configScript = document.createElement('script');
-      configScript.id = 'botpress-config-script';
-      configScript.src = configUrl;
-      configScript.async = true;
-      document.body.appendChild(configScript);
+    const initBotpress = () => {
+      if (!window.botpress) return;
+      if (!window.__botpressAppleInitDone) {
+        window.__botpressAppleInitDone = true;
+        window.botpress.init({
+          ...BOTPRESS_IDS,
+          configuration: getBotpressConfiguration(darkMode),
+        });
+      }
     };
 
     const existingInjector = document.querySelector(
@@ -65,20 +62,28 @@ export default function App() {
     );
 
     if (window.botpress) {
-      loadConfig();
+      initBotpress();
     } else if (existingInjector) {
-      existingInjector.addEventListener('load', loadConfig, { once: true });
+      existingInjector.addEventListener('load', initBotpress, { once: true });
     } else {
       const injectScript = document.createElement('script');
       injectScript.id = 'botpress-inject-script';
       injectScript.src = 'https://cdn.botpress.cloud/webchat/v5.0/inject.js';
       injectScript.async = true;
-      injectScript.onload = loadConfig;
+      injectScript.onload = initBotpress;
       document.body.appendChild(injectScript);
     }
-
-    return () => {};
   }, [showWelcome]);
+
+  // Sync DEONIKA light/dark appearance dynamically with portfolio theme
+  useEffect(() => {
+    if (showWelcome || !window.botpress?.config || !window.__botpressAppleInitDone) return;
+    try {
+      window.botpress.config({
+        configuration: getBotpressConfiguration(darkMode),
+      });
+    } catch {}
+  }, [darkMode, showWelcome]);
 
   // Hide the chatbot while the resume modal is open
   useEffect(() => {
@@ -91,6 +96,8 @@ export default function App() {
       '.bpModalContainer',
       '#bp-web-widget-container',
       '#bp-web-widget',
+      '#fab-root',
+      '#message-preview-root',
       '.bp-widget-web',
       '.bpw-widget',
       '.bp-widget',
