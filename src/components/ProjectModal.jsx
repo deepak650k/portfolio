@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github, CheckCircle2, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { X, ExternalLink, Github, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function ProjectModal({ project, onClose }) {
@@ -19,68 +19,70 @@ export default function ProjectModal({ project, onClose }) {
   if (!project) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-xl"
       onClick={onClose}
     >
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8"
+        exit={{ opacity: 0, scale: 0.96, y: 16 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] bg-white dark:bg-[#1d1d1f] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl p-6 sm:p-10 text-[#1d1d1f] dark:text-[#f5f5f7]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
+        {/* Apple Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#e8e8ed] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] hover:opacity-80 flex items-center justify-center transition-opacity"
           aria-label="Close modal"
         >
-          <X size={20} />
+          <X size={16} />
         </button>
 
-        {/* Modal Header */}
-        <div className="mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 mb-3">
-            <Sparkles size={13} />
-            <span>{project.category}</span>
+        {/* Header */}
+        <div className="pr-8">
+          <div className="text-[12px] font-medium text-[#0066cc] dark:text-[#2997ff]">
+            {project.category}
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 dark:text-white">
+          <h3 id="project-modal-title" className="mt-1 text-2xl sm:text-3xl font-semibold tracking-[-0.025em]">
             {project.title}
           </h3>
-          <p className="text-xs font-mono text-slate-400 mt-1">
-            Built by {personalInfo.name} • {personalInfo.college}
+          <p className="mt-1 text-xs text-[#6e6e73] dark:text-[#86868b]">
+            Engineered by {personalInfo.name} · {personalInfo.college}
           </p>
         </div>
 
-        {/* Project Description */}
-        <div className="space-y-4 mb-6">
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            {project.fullDescription || project.shortDescription}
-          </p>
-        </div>
+        {/* Description */}
+        <p className="mt-5 text-[15px] leading-relaxed text-[#424245] dark:text-[#d1d1d6]">
+          {project.fullDescription || project.shortDescription}
+        </p>
 
-        {/* Metrics Badge */}
+        {/* Metrics Strip */}
         {project.metrics && (
-          <div className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 mb-6 flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-              {project.metrics}
-            </span>
+          <div className="mt-5 p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.05] dark:border-white/[0.08] flex items-center gap-2.5 text-xs font-medium">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+            <span>{project.metrics}</span>
           </div>
         )}
 
-        {/* Key Features List */}
+        {/* Key Features */}
         {project.features && (
-          <div className="mb-6">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
-              Key Features & Implementation
+          <div className="mt-6">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#86868b] mb-3">
+              Key Capabilities
             </h4>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {project.features.map((feature, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                  <CheckCircle2 size={16} className="text-brand-500 shrink-0 mt-0.5" />
+                <div
+                  key={idx}
+                  className="flex items-start gap-2.5 text-[13px] sm:text-[14px] text-[#424245] dark:text-[#d1d1d6]"
+                >
+                  <CheckCircle2 size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
                   <span>{feature}</span>
                 </div>
               ))}
@@ -88,16 +90,16 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        {/* Technologies Used */}
-        <div className="mb-8">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">
-            Technologies & Frameworks
+        {/* Stack */}
+        <div className="mt-6">
+          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#86868b] mb-2.5">
+            Technology Stack
           </h4>
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                className="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7]"
               >
                 {tech}
               </span>
@@ -105,40 +107,39 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
 
-        {/* Footer Actions */}
-        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
+        {/* Actions */}
+        <div className="mt-8 pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {project.demo && (
               <a
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-brand-600 to-brand-secondary hover:from-brand-500 hover:to-brand-secondary-light text-white shadow-md shadow-brand-500/20 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-normal bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors"
               >
-                <ExternalLink size={16} />
-                <span>Live Preview / Demo</span>
+                <ExternalLink size={15} />
+                <span>Open Live Demo</span>
               </a>
             )}
-
             <a
               href={project.github || personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-normal border border-[#d2d2d7] dark:border-[#424245] hover:bg-[#f5f5f7] dark:hover:bg-[#2c2c2e] transition-colors"
             >
-              <Github size={16} />
+              <Github size={15} />
               <span>Source Code</span>
             </a>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+            className="px-5 py-2.5 rounded-full text-sm font-normal text-[#0066cc] dark:text-[#2997ff] hover:underline"
           >
-            Close
+            Done
           </button>
         </div>
-
       </motion.div>
     </div>
   );

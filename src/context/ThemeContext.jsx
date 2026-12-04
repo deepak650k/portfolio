@@ -4,7 +4,6 @@ import { THEMES, DEFAULT_THEME_ID, applyThemeVariables } from '../utils/themes';
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  // Color palette theme (e.g. emerald, blue, violet, amber, etc.)
   const [colorTheme, setColorThemeState] = useState(() => {
     try {
       const saved = localStorage.getItem('portfolio-color-theme');
@@ -15,18 +14,17 @@ export function ThemeProvider({ children }) {
     return DEFAULT_THEME_ID;
   });
 
-  // Dark / Light appearance mode
+  // Apple.com/in uses crisp light canvas with alternating pure-black flagship bands by default
   const [darkMode, setDarkModeState] = useState(() => {
     try {
-      const saved = localStorage.getItem('theme');
+      const saved = localStorage.getItem('apple-portfolio-appearance');
       if (saved) {
         return saved === 'dark';
       }
     } catch {}
-    return true; // default dark
+    return false;
   });
 
-  // Apply CSS color variables on mount and when colorTheme changes
   useEffect(() => {
     applyThemeVariables(colorTheme);
     try {
@@ -34,17 +32,16 @@ export function ThemeProvider({ children }) {
     } catch {}
   }, [colorTheme]);
 
-  // Apply dark mode class on <html>
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
       try {
-        localStorage.setItem('theme', 'dark');
+        localStorage.setItem('apple-portfolio-appearance', 'dark');
       } catch {}
     } else {
       document.documentElement.classList.remove('dark');
       try {
-        localStorage.setItem('theme', 'light');
+        localStorage.setItem('apple-portfolio-appearance', 'light');
       } catch {}
     }
   }, [darkMode]);

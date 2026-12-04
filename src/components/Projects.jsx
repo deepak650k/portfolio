@@ -1,267 +1,252 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  FolderGit2, 
-  ExternalLink, 
-  Github, 
-  ArrowUpRight, 
-  Laptop, 
-  Bot, 
-  CheckCircle, 
-  Eye,
-  MessageSquareCode,
-  Clock
-} from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronRight, Github, ArrowUpRight, MessageSquareCode, Sparkles, Timer, Laptop } from 'lucide-react';
 import { projectsData, personalInfo } from '../data/portfolioData';
 import ProjectModal from './ProjectModal';
 
-export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState(null);
+export default function Projects({ selectedProject, setSelectedProject }) {
+  const [localProject, setLocalProject] = useState(null);
+  const activeProject = selectedProject !== undefined ? selectedProject : localProject;
+  const openProject = setSelectedProject || setLocalProject;
 
-  // Gradient visuals for the project cards
-  const projectThumbnails = {
-    "chronotriage-ai": {
-      gradient: "from-indigo-600 via-violet-600 to-cyan-500",
-      icon: Clock,
-      accentText: "Deadline Triage OS",
-      tag: "Live Flagship"
+  const promoOrder = [
+    'ai-chatbot-assistant',
+    'ai-website-project',
+    'student-productivity-project',
+    'portfolio-website',
+  ];
+  const promoProjects = projectsData
+    .filter((p) => p.id !== 'chronotriage-ai')
+    .sort((a, b) => promoOrder.indexOf(a.id) - promoOrder.indexOf(b.id));
+
+  const tileMeta = {
+    'ai-chatbot-assistant': {
+      bg: 'bg-[#111113] text-[#f5f5f7] border-white/[0.08]',
+      subColor: 'text-[#a1a1a6]',
+      linkColor: 'text-[#2997ff]',
+      eyebrow: 'Conversational AI · Webhooks & NLP',
+      summary: 'Multi-turn intent classification with custom knowledge retrieval and sub-second response latency.',
     },
-    "portfolio-website": {
-      gradient: "from-brand-600 via-teal-600 to-cyan-500",
-      icon: Laptop,
-      accentText: "Portfolio v1.0",
-      tag: "Live Project"
+    'ai-website-project': {
+      bg: 'bg-[#f5f5f7] dark:bg-[#161617] text-[#1d1d1f] dark:text-[#f5f5f7] border-black/[0.05] dark:border-white/[0.08]',
+      subColor: 'text-[#6e6e73] dark:text-[#a1a1a6]',
+      linkColor: 'text-[#0066cc] dark:text-[#2997ff]',
+      eyebrow: 'Generative AI · Python & React',
+      summary: 'Context-aware prompt orchestration and markdown streaming built with resilient REST fallbacks.',
     },
-    "ai-chatbot-assistant": {
-      gradient: "from-blue-600 via-indigo-600 to-cyan-500",
-      icon: MessageSquareCode,
-      accentText: "AI Agent v2.0",
-      tag: "Conversational AI"
+    'student-productivity-project': {
+      bg: 'bg-[#f5f5f7] dark:bg-[#161617] text-[#1d1d1f] dark:text-[#f5f5f7] border-black/[0.05] dark:border-white/[0.08]',
+      subColor: 'text-[#6e6e73] dark:text-[#a1a1a6]',
+      linkColor: 'text-[#0066cc] dark:text-[#2997ff]',
+      eyebrow: 'Productivity Systems · Offline-First',
+      summary: 'Zero-friction Eisenhower priority boards, Pomodoro focus tracking, and persistent local analytics.',
     },
-    "ai-website-project": {
-      gradient: "from-purple-600 via-pink-600 to-indigo-600",
-      icon: Bot,
-      accentText: "GenAI Web App",
-      tag: "AI Solution"
+    'portfolio-website': {
+      bg: 'bg-[#111113] text-[#f5f5f7] border-white/[0.08]',
+      subColor: 'text-[#a1a1a6]',
+      linkColor: 'text-[#2997ff]',
+      eyebrow: 'Design Engineering · React & Vite',
+      summary: 'Editorial layout system with Spotlight quick navigation, ATS vector resume export, and 60 FPS motion.',
     },
-    "student-productivity-project": {
-      gradient: "from-amber-500 via-orange-600 to-emerald-600",
-      icon: CheckCircle,
-      accentText: "Productivity OS",
-      tag: "Workflow Tool"
+  };
+
+  const renderPreview = (id) => {
+    if (id === 'ai-chatbot-assistant') {
+      return (
+        <div className="mt-auto pt-7 w-full max-w-[360px] mx-auto">
+          <div className="rounded-t-2xl border border-b-0 border-white/10 bg-[#1a1a1d] p-4 pb-6 space-y-2.5 text-left">
+            <div className="flex items-center justify-between text-[11px] text-[#86868b] pb-2 border-b border-white/[0.07]">
+              <span className="inline-flex items-center gap-1.5 text-[#f5f5f7] font-medium">
+                <MessageSquareCode size={13} className="text-[#2997ff]" />
+                Intent Pipeline
+              </span>
+              <span className="font-mono text-[10px]">98% Accuracy</span>
+            </div>
+            <div className="bg-white/[0.06] rounded-xl px-3.5 py-2 text-xs text-[#d1d1d6]">
+              Query: Summarize engineering projects &amp; tech stack.
+            </div>
+            <div className="bg-[#0071e3]/20 border border-[#0071e3]/30 rounded-xl px-3.5 py-2 text-xs text-[#f5f5f7]">
+              Routed via webhook → retrieved structured project context in 340ms.
+            </div>
+          </div>
+        </div>
+      );
     }
+
+    if (id === 'ai-website-project') {
+      return (
+        <div className="mt-auto pt-7 w-full max-w-[360px] mx-auto">
+          <div className="rounded-t-2xl border border-b-0 border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#0d0d0f] p-4 pb-6 text-left">
+            <div className="flex items-center justify-between text-xs font-medium mb-3">
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles size={13} className="text-[#0071e3]" />
+                Prompt Orchestration
+              </span>
+              <span className="font-mono text-[10px] text-[#6e6e73] dark:text-[#86868b]">REST API</span>
+            </div>
+            <div className="p-3 rounded-xl bg-[#f5f5f7] dark:bg-[#1c1c1e] text-[11px] font-mono text-[#424245] dark:text-[#a1a1a6]">
+              system.context → structured_summary(md)
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {['Python', 'React', 'Generative AI', 'Tailwind'].map((t) => (
+                <span
+                  key={t}
+                  className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#f5f5f7] dark:bg-[#1c1c1e] text-[#424245] dark:text-[#d1d1d6]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (id === 'student-productivity-project') {
+      return (
+        <div className="mt-auto pt-7 w-full max-w-[360px] mx-auto">
+          <div className="rounded-t-2xl border border-b-0 border-black/[0.07] dark:border-white/10 bg-white dark:bg-[#0d0d0f] p-4 pb-6 text-left space-y-2.5">
+            <div className="flex items-center justify-between text-xs font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <Timer size={13} className="text-[#0071e3]" />
+                Focus Session · 25:00
+              </span>
+              <span className="font-mono text-[10px] text-[#6e6e73] dark:text-[#86868b]">LocalStorage</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="p-2.5 rounded-lg bg-[#f5f5f7] dark:bg-[#1c1c1e]">
+                <div className="font-medium">Priority Matrix</div>
+                <div className="text-[#6e6e73] dark:text-[#86868b] mt-0.5">Q1 · Active Tasks</div>
+              </div>
+              <div className="p-2.5 rounded-lg bg-[#f5f5f7] dark:bg-[#1c1c1e]">
+                <div className="font-medium">Completion Rate</div>
+                <div className="text-[#6e6e73] dark:text-[#86868b] mt-0.5">Weekly Metrics</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="mt-auto pt-7 w-full max-w-[360px] mx-auto">
+        <div className="rounded-t-2xl border border-b-0 border-white/10 bg-[#1a1a1d] p-4 pb-6 text-left">
+          <div className="flex items-center justify-between text-[11px] text-[#86868b] mb-3">
+            <span className="inline-flex items-center gap-1.5 text-[#f5f5f7] font-medium">
+              <Laptop size={13} className="text-[#2997ff]" />
+              er-deepak-kmt.vercel.app
+            </span>
+            <span className="font-mono text-[10px]">ATS PDF</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {['React 18', 'Tailwind CSS', 'Vite Build'].map((item) => (
+              <div
+                key={item}
+                className="py-2 px-2 rounded-lg bg-white/[0.04] border border-white/[0.07] text-center text-[10px] text-[#d1d1d6]"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   };
 
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 mb-3">
-            <FolderGit2 size={14} />
-            <span>Featured Work</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-            Projects
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-brand-500 to-brand-secondary mx-auto mt-3 rounded-full"></div>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Selected engineering and software projects demonstrating real-world problem solving.
+    <section id="projects" className="bg-white dark:bg-black py-16 sm:py-20 px-4 sm:px-6 border-t border-black/[0.05] dark:border-white/[0.06]">
+      <div className="max-w-[1160px] mx-auto">
+        {/* Section Heading */}
+        <div className="max-w-2xl mx-auto text-center mb-12">
+          <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#6e6e73] dark:text-[#86868b]">
+            Selected Engineering Work
           </p>
-        </motion.div>
+          <h2 className="mt-2 text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] text-[#1d1d1f] dark:text-[#f5f5f7]">
+            Projects &amp; Case Studies.
+          </h2>
+        </div>
 
-        {/* Project Cards Grid - Flagship spans full width on odd counts */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projectsData.map((project, index) => {
-            const thumb = projectThumbnails[project.id] || {
-              gradient: "from-brand-600 to-brand-secondary",
-              icon: Laptop,
-              accentText: "Project",
-              tag: "Engineering"
+        {/* 2-Column Apple Editorial Promo Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {promoProjects.map((project, index) => {
+            const meta = tileMeta[project.id] || {
+              bg: 'bg-[#f5f5f7] dark:bg-[#161617] text-[#1d1d1f] dark:text-[#f5f5f7] border-black/[0.05]',
+              subColor: 'text-[#6e6e73]',
+              linkColor: 'text-[#0066cc] dark:text-[#2997ff]',
+              eyebrow: project.category,
+              summary: project.shortDescription,
             };
-            const Icon = thumb.icon;
-            const isFeaturedSpan = projectsData.length % 2 === 1 && index === 0;
 
             return (
-              <motion.div
+              <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -8 }}
-                className={`group flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden ${isFeaturedSpan ? 'md:col-span-2' : ''}`}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+                className={`${meta.bg} rounded-[24px] border pt-10 sm:pt-12 px-6 sm:px-10 min-h-[440px] sm:min-h-[470px] flex flex-col items-center text-center overflow-hidden transition-colors`}
               >
-                <div>
-                  {/* Browser Chrome Header Mockup */}
-                  <div className="bg-slate-900/90 dark:bg-slate-950 px-4 py-2 border-b border-white/10 flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                    </div>
-                    <div className="px-2.5 py-0.5 rounded-md bg-white/10 dark:bg-slate-800/80 text-[10px] font-mono text-slate-300 truncate max-w-[220px] flex items-center gap-1">
-                      <span className="text-emerald-400">https://</span>
-                      <span>deepak/{project.id}</span>
-                    </div>
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  </div>
+                <p className={`text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.08em] ${meta.subColor}`}>
+                  {meta.eyebrow}
+                </p>
 
-                  {/* Card Visual Header / Mockup Banner */}
-                  <div className={`relative h-44 w-full bg-gradient-to-br ${thumb.gradient} p-5 flex flex-col justify-between overflow-hidden`}>
-                    
-                    {/* Background noise and radial overlay */}
-                    <div className="absolute inset-0 bg-black/20 backdrop-blur-[1px]"></div>
-                    <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                <h3 className="mt-1.5 text-[24px] sm:text-[30px] font-semibold tracking-[-0.025em] leading-[1.12] max-w-md">
+                  {project.title}
+                </h3>
 
-                    {/* Top Row in Banner */}
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white border border-white/20">
-                        {thumb.tag}
-                      </span>
-                      <motion.div 
-                        whileHover={{ rotate: 15, scale: 1.1 }}
-                        className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md text-white flex items-center justify-center border border-white/20"
-                      >
-                        <Icon size={16} />
-                      </motion.div>
-                    </div>
+                <p className={`mt-2.5 text-[14px] sm:text-[15px] leading-relaxed max-w-md ${meta.subColor}`}>
+                  {meta.summary}
+                </p>
 
-                    {/* Banner Headline */}
-                    <div className="relative z-10">
-                      <span className="text-[11px] font-mono tracking-wider text-white/80 uppercase">
-                        {thumb.accentText}
-                      </span>
-                      <h4 className="text-lg sm:text-xl font-bold font-heading text-white line-clamp-1 drop-shadow-sm">
-                        {project.title}
-                      </h4>
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6 sm:p-7 space-y-4">
-                    
-                    {/* Category pill */}
-                    <div className="text-xs font-semibold text-brand-600 dark:text-brand-400">
-                      {project.category}
-                    </div>
-
-                    {/* Project Title */}
-                    <h3 className="text-xl font-bold font-heading text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                      {project.title}
-                    </h3>
-
-                    {/* Short Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
-                      {project.shortDescription}
-                    </p>
-
-                    {/* Technologies Used (Pills) */}
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-                        Technologies Used:
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                {/* Card Actions Footer */}
-                <div className="p-6 sm:p-7 pt-0 flex items-center justify-between gap-2.5 border-t border-slate-100 dark:border-slate-800/80 mt-4">
-                  {/* View Project Button */}
-                  <motion.button
-                    whileTap={{ scale: 0.96 }}
-                    onClick={() => setSelectedProject(project)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-md shadow-brand-600/20 hover:shadow-brand-600/35 transition-all duration-200 cursor-pointer"
+                <div className="mt-5 flex items-center justify-center gap-5 text-[14px] sm:text-[15px]">
+                  <button
+                    type="button"
+                    onClick={() => openProject(project)}
+                    className={`${meta.linkColor} hover:underline inline-flex items-center gap-0.5 font-normal`}
                   >
-                    <Eye size={16} />
-                    <span>View Details</span>
-                  </motion.button>
+                    <span>Case Study</span>
+                    <ChevronRight size={15} />
+                  </button>
 
-                  {/* GitHub Repo Button */}
-                  <motion.a
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.94 }}
-                    href={project.github || personalInfo.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700"
-                    title="View GitHub Repository"
-                    aria-label={`GitHub Repository for ${project.title}`}
-                  >
-                    <Github size={18} />
-                  </motion.a>
-
-                  {/* Live Demo Quick Link */}
-                  {project.demo && (
-                    <motion.a
-                      whileHover={{ scale: 1.08 }}
-                      whileTap={{ scale: 0.94 }}
-                      href={project.demo}
+                  {project.github && (
+                    <a
+                      href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors border border-slate-200 dark:border-slate-700"
-                      title="Open Live Preview"
-                      aria-label={`Live Demo for ${project.title}`}
+                      className={`${meta.linkColor} hover:underline inline-flex items-center gap-1 font-normal`}
                     >
-                      <ExternalLink size={18} />
-                    </motion.a>
+                      <span>Repository</span>
+                      <ArrowUpRight size={14} />
+                    </a>
                   )}
                 </div>
 
-              </motion.div>
+                {renderPreview(project.id)}
+              </motion.article>
             );
           })}
         </div>
 
-        {/* GitHub Callout Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mt-16 text-center"
-        >
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">
-            Interested in reviewing the source code or contributing?
-          </p>
+        {/* Clean Repository Directory Link */}
+        <div className="mt-10 text-center">
           <a
             href={personalInfo.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors underline decoration-brand-500/50 underline-offset-4"
+            className="inline-flex items-center gap-2 text-[14px] text-[#0066cc] dark:text-[#2997ff] hover:underline"
           >
-            <Github size={16} />
-            <span>Explore more repositories on GitHub (@{personalInfo.github})</span>
-            <ArrowUpRight size={14} />
+            <Github size={15} />
+            <span>View all repositories on GitHub (@{personalInfo.github})</span>
+            <ChevronRight size={14} />
           </a>
-        </motion.div>
-
+        </div>
       </div>
 
-      {/* Project Detail Modal with AnimatePresence */}
       <AnimatePresence>
-        {selectedProject && (
+        {activeProject && (
           <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
+            project={activeProject}
+            onClose={() => openProject(null)}
           />
         )}
       </AnimatePresence>

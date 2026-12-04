@@ -1,214 +1,155 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Trophy, 
-  Award, 
-  BookOpen, 
-  Sparkles, 
-  Medal, 
-  Users, 
-  PlusCircle, 
-  Calendar, 
-  ShieldCheck,
-  ChevronRight
+import {
+  Award,
+  BookOpen,
+  Trophy,
+  Sparkles,
+  Medal,
+  Users,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { achievementsData } from '../data/portfolioData';
 
-// Map icon strings to Lucide components
 const iconMap = {
-  Award: Award,
-  BookOpen: BookOpen,
-  Trophy: Trophy,
-  Sparkles: Sparkles,
-  Medal: Medal,
-  Users: Users
-};
-
-// Styling by achievement category
-const typeStyles = {
-  Certifications: {
-    badge: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-    iconBg: "bg-blue-500/10 text-blue-500",
-    borderHover: "hover:border-blue-500/50"
-  },
-  Hackathons: {
-    badge: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-    iconBg: "bg-purple-500/10 text-purple-500",
-    borderHover: "hover:border-purple-500/50"
-  },
-  Courses: {
-    badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-    iconBg: "bg-emerald-500/10 text-emerald-500",
-    borderHover: "hover:border-emerald-500/50"
-  },
-  Awards: {
-    badge: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-    iconBg: "bg-amber-500/10 text-amber-500",
-    borderHover: "hover:border-amber-500/50"
-  },
-  "Other achievements": {
-    badge: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-    iconBg: "bg-rose-500/10 text-rose-500",
-    borderHover: "hover:border-rose-500/50"
-  }
+  Award,
+  BookOpen,
+  Trophy,
+  Sparkles,
+  Medal,
+  Users,
 };
 
 export default function Achievements() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const scrollRef = useRef(null);
 
-  const categories = [
-    'All',
-    'Certifications',
-    'Hackathons',
-    'Courses',
-    'Awards',
-    'Other achievements'
-  ];
+  const categories = ['All', 'Certifications', 'Hackathons', 'Courses', 'Awards', 'Other achievements'];
 
   const filteredItems = achievementsData.filter((item) => {
     if (activeCategory === 'All') return true;
     return item.type === activeCategory;
   });
 
+  const scrollCarousel = (dir) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: dir * 360, behavior: 'smooth' });
+  };
+
   return (
-    <section id="achievements" className="py-24 relative bg-slate-50/50 dark:bg-slate-900/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
+    <section
+      id="achievements"
+      className="bg-[#111113] text-[#f5f5f7] py-20 sm:py-24 border-t border-white/[0.08] overflow-hidden"
+    >
+      <div className="max-w-[980px] mx-auto px-5 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="text-center max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 mb-3">
-            <Trophy size={14} />
-            <span>Milestones & Recognitions</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-            Achievements
+          <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#86868b]">
+            Credentials &amp; Milestones
+          </p>
+          <h2 className="mt-2 text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08] apple-titanium-text">
+            Certifications &amp; Honors.
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-brand-500 to-brand-secondary mx-auto mt-3 rounded-full"></div>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            A growing portfolio of certifications, courses, hackathons, awards, and technical milestones.
+          <p className="mt-3 text-[15px] sm:text-[17px] text-[#a1a1a6]">
+            Completed specializations, technical hackathons, and ongoing open-source involvement.
           </p>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-full bg-[#1d1d1f] border border-white/[0.08]">
             {categories.map((cat) => (
-              <motion.button
+              <button
                 key={cat}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-full text-[12px] transition-all ${
                   activeCategory === cat
-                    ? 'bg-brand-600 text-white shadow-md shadow-brand-600/25 scale-105'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
+                    ? 'bg-[#f5f5f7] text-[#1d1d1f] font-medium'
+                    : 'text-[#a1a1a6] hover:text-white'
                 }`}
               >
                 {cat}
-              </motion.button>
+              </button>
             ))}
           </div>
         </motion.div>
+      </div>
 
-        {/* Achievements Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Horizontal Scrollable Showcase */}
+      <div className="mt-10 relative max-w-[1160px] mx-auto px-5 sm:px-6">
+        <div
+          ref={scrollRef}
+          className="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4"
+        >
           <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, index) => {
+            {filteredItems.map((item) => {
               const Icon = iconMap[item.icon] || Award;
-              const style = typeStyles[item.type] || {
-                badge: "bg-brand-500/10 text-brand-600 border-brand-500/20",
-                iconBg: "bg-brand-500/10 text-brand-500",
-                borderHover: "hover:border-brand-500/50"
-              };
-
               return (
                 <motion.div
                   layout
                   key={item.id}
-                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  whileHover={{ y: -6 }}
-                  className={`p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group ${style.borderHover}`}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.28 }}
+                  className="snap-start shrink-0 w-[300px] sm:w-[340px] rounded-[22px] bg-[#18181b] border border-white/[0.08] hover:border-white/20 p-6 sm:p-7 flex flex-col justify-between transition-colors"
                 >
                   <div>
-                    {/* Top Bar with Icon & Badge */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className={`p-3 rounded-xl ${style.iconBg} shadow-sm group-hover:scale-110 transition-transform duration-300`}>
-                        <Icon size={22} />
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-9 h-9 rounded-xl bg-white/[0.06] text-[#2997ff] flex items-center justify-center">
+                        <Icon size={18} strokeWidth={1.75} />
                       </div>
-                      <span className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${style.badge}`}>
-                        {item.type}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-lg font-bold font-heading text-slate-900 dark:text-white mb-1 group-hover:text-brand-500 transition-colors">
-                      {item.title}
-                    </h3>
-
-                    {/* Issuer & Year */}
-                    <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 font-medium mb-3">
-                      <span className="text-brand-600 dark:text-brand-400 font-semibold">{item.issuer}</span>
-                      <span>•</span>
-                      <span className="flex items-center gap-1">
-                        <Calendar size={12} />
+                      <span className="text-[11px] font-mono text-[#86868b]">
                         {item.year}
                       </span>
                     </div>
 
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                    <div className="text-[11px] uppercase tracking-wider text-[#2997ff] font-medium">
+                      {item.type}
+                    </div>
+                    <h3 className="mt-1 text-[18px] font-semibold tracking-[-0.015em] text-[#f5f5f7]">
+                      {item.title}
+                    </h3>
+                    <div className="mt-1 text-xs text-[#86868b]">
+                      {item.issuer}
+                    </div>
+                    <p className="mt-3 text-[13px] leading-relaxed text-[#a1a1a6]">
                       {item.description}
                     </p>
                   </div>
 
-                  {/* Status Footer */}
-                  <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                      <ShieldCheck size={14} />
-                      Verified Milestone
-                    </span>
-                    <span className="font-mono text-[11px] text-slate-400">
-                      {item.badge}
-                    </span>
+                  <div className="mt-6 pt-3.5 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-[#86868b]">
+                    <span>Credential</span>
+                    <span className="font-mono text-[#d1d1d6]">{item.badge}</span>
                   </div>
                 </motion.div>
               );
             })}
           </AnimatePresence>
-
-          {/* Extensibility Placeholder Card for Deepak */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            whileHover={{ y: -4 }}
-            className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-brand-500/5 via-slate-100/50 to-white dark:from-brand-500/5 dark:via-slate-900/40 dark:to-slate-950 border border-dashed border-brand-300 dark:border-brand-700/60 shadow-sm flex flex-col justify-between items-center text-center p-8 group hover:border-brand-500 transition-colors"
-          >
-            <div className="my-auto py-4">
-              <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <PlusCircle size={28} />
-              </div>
-              <h4 className="font-heading font-bold text-base text-slate-900 dark:text-white mb-2">
-                Add More Achievements
-              </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
-                Easily update <code className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[11px] font-mono">portfolioData.js</code> to showcase new certifications, hackathons, courses, and awards.
-              </p>
-            </div>
-            <div className="text-[11px] font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider flex items-center gap-1">
-              <span>Ready for Expansion</span>
-              <ChevronRight size={14} />
-            </div>
-          </motion.div>
         </div>
 
+        <div className="mt-3 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => scrollCarousel(-1)}
+            className="w-9 h-9 rounded-full bg-[#1d1d1f] border border-white/10 text-[#f5f5f7] hover:bg-[#2c2c2e] flex items-center justify-center transition-colors"
+            aria-label="Scroll left"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollCarousel(1)}
+            className="w-9 h-9 rounded-full bg-[#1d1d1f] border border-white/10 text-[#f5f5f7] hover:bg-[#2c2c2e] flex items-center justify-center transition-colors"
+            aria-label="Scroll right"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
       </div>
     </section>
   );

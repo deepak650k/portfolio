@@ -1,138 +1,227 @@
 import React from 'react';
-import { ArrowUp, Github, Linkedin, Mail, Heart, Sparkles } from 'lucide-react';
-import { personalInfo, navLinks } from '../data/portfolioData';
+import { personalInfo, projectsData, codingProfiles } from '../data/portfolioData';
 
-export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  const handleNavClick = (e, href) => {
-    e.preventDefault();
-    const targetId = href.replace('#', '');
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      const offsetTop = targetElement.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-    }
+export default function Footer({ onOpenResume, onSelectProject }) {
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop - 48, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-slate-900 dark:bg-slate-950 text-slate-400 border-t border-slate-800 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start justify-between">
-          
-          {/* Column 1: Brand & Bio */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-secondary text-white font-bold text-lg shadow-md shadow-brand-500/25">
-                DK
-              </div>
-              <div>
-                <span className="font-heading font-bold text-white text-lg tracking-tight block">
-                  {personalInfo.name}
-                </span>
-                <span className="text-xs text-brand-400 font-mono">
-                  {personalInfo.college}, Jaipur
-                </span>
-              </div>
-            </div>
+    <footer className="bg-[#f5f5f7] dark:bg-[#1d1d1f] text-[#6e6e73] dark:text-[#a1a1a6] text-[12px] leading-[1.45] border-t border-black/[0.06] dark:border-white/[0.08]">
+      <div className="max-w-[980px] mx-auto px-5 sm:px-6 pt-8 pb-24 sm:pb-20">
+        {/* Technical Colophon Notes */}
+        <div className="pb-6 border-b border-[#d2d2d7] dark:border-[#424245] space-y-1.5 text-[11px] text-[#6e6e73] dark:text-[#86868b]">
+          <p>
+            1. ChronoTriage AI is built with Next.js 16, TypeScript, Zod validation, and 71 automated Vitest tests.
+          </p>
+          <p>
+            2. Academic coursework and technical projects reflect ongoing undergraduate work at JECRC University, Jaipur (2026–2030).
+          </p>
+          <p>
+            3. Resume export uses single-page ATS-compliant print formatting via the integrated Curriculum Vitae viewer.
+          </p>
+        </div>
 
-            <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-              B.Tech student passionate about artificial intelligence, modern web technologies, and high-impact digital productivity solutions.
-            </p>
-
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href={personalInfo.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-700/80"
-                aria-label="GitHub"
-              >
-                <Github size={18} />
-              </a>
-
-              <a
-                href={personalInfo.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-700/80"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors border border-slate-700/80"
-                aria-label="Email"
-              >
-                <Mail size={18} />
-              </a>
-            </div>
-          </div>
-
-          {/* Column 2: Navigation Links */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">
+        {/* 5-Column Directory */}
+        <div className="py-7 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 border-b border-[#d2d2d7] dark:border-[#424245]">
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">
               Navigation
             </h4>
-            <ul className="grid grid-cols-2 gap-2.5 text-sm">
-              {navLinks.map((link) => (
-                <li key={link.name}>
+            <ul className="space-y-1.5">
+              {[
+                { label: 'Overview', id: 'hero' },
+                { label: 'ChronoTriage AI', id: 'flagship' },
+                { label: 'Selected Projects', id: 'projects' },
+                { label: 'Capabilities', id: 'skills' },
+                { label: 'About', id: 'about' },
+              ].map((item) => (
+                <li key={item.id}>
                   <a
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="hover:text-brand-400 transition-colors"
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollTo(item.id);
+                    }}
+                    className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
                   >
-                    {link.name}
+                    {item.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Status & Back to Top */}
-          <div className="md:col-span-3 flex flex-col md:items-end justify-between h-full space-y-6">
-            <div className="md:text-right">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-                Availability
-              </h4>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-800 text-emerald-400 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Open for Tech Opportunities</span>
-              </div>
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">
+              Case Studies
+            </h4>
+            <ul className="space-y-1.5">
+              {projectsData.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProject?.(p)}
+                    className="text-left hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                  >
+                    {p.title}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">
+              Developer Profiles
+            </h4>
+            <ul className="space-y-1.5">
+              {codingProfiles.map((cp) => (
+                <li key={cp.name}>
+                  <a
+                    href={cp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                  >
+                    {cp.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">
+              Credentials
+            </h4>
+            <ul className="space-y-1.5">
+              <li>
+                <a
+                  href="#education"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('education');
+                  }}
+                  className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  JECRC University
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#achievements"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('achievements');
+                  }}
+                  className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  Certifications
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="text-left hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  Curriculum Vitae (PDF)
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">
+              Contact
+            </h4>
+            <ul className="space-y-1.5">
+              <li>
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  Email
+                </a>
+              </li>
+              <li>
+                <a
+                  href={personalInfo.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo('contact');
+                  }}
+                  className="hover:underline hover:text-[#1d1d1f] dark:hover:text-white"
+                >
+                  Direct Inquiry
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Metadata Row */}
+        <div className="pt-5 space-y-2.5">
+          <p className="text-[11px]">
+            Direct contact:{' '}
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="text-[#0066cc] dark:text-[#2997ff] hover:underline"
+            >
+              {personalInfo.email}
+            </a>{' '}
+            ·{' '}
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="text-[#0066cc] dark:text-[#2997ff] hover:underline"
+            >
+              View Curriculum Vitae
+            </button>
+          </p>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>
+                Copyright &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
+              </span>
+              <span className="hidden sm:inline text-[#d2d2d7] dark:text-[#424245]">|</span>
+              <a
+                href={personalInfo.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                GitHub
+              </a>
+              <span className="hidden sm:inline text-[#d2d2d7] dark:text-[#424245]">|</span>
+              <a
+                href={personalInfo.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                LinkedIn
+              </a>
             </div>
 
-            <button
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all text-xs font-semibold border border-slate-700/80 group"
-            >
-              <span>Back to Top</span>
-              <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform" />
-            </button>
-          </div>
-
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="pt-8 mt-12 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-          </div>
-          <div className="flex items-center gap-1">
-            <span>Built with React, Vite & Tailwind CSS</span>
+            <div className="text-[#1d1d1f] dark:text-[#f5f5f7] font-normal sm:pr-24">
+              India
+            </div>
           </div>
         </div>
-
       </div>
     </footer>
   );

@@ -1,279 +1,154 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  User, 
-  MapPin, 
-  GraduationCap, 
-  Sparkles, 
-  Code2, 
-  Cpu, 
-  Target, 
-  Clock, 
-  HeartHandshake,
-  CheckCircle2,
-  ArrowUpRight,
-  Terminal,
-  Github
-} from 'lucide-react';
+import { Cpu, Code2, Clock, Target, ArrowUpRight, MapPin, GraduationCap } from 'lucide-react';
 import { personalInfo, codingProfiles } from '../data/portfolioData';
-import { fadeInUp, staggerContainer, defaultViewport } from '../utils/motion';
 
 export default function About() {
   const pillars = [
     {
       icon: Cpu,
-      title: "Artificial Intelligence",
-      description: "Fascinated by neural networks, LLMs, and prompt engineering to build smart software that augments human thinking."
+      title: 'Applied Artificial Intelligence',
+      description:
+        'Integrating large language models, structured prompt pipelines, and deterministic guardrails into reliable user-facing applications.',
     },
     {
       icon: Code2,
-      title: "Web Development",
-      description: "Crafting modern, responsive frontend architectures with React, JavaScript, and Tailwind CSS that feel fluid and alive."
+      title: 'Frontend Architecture',
+      description:
+        'Building accessible, responsive web interfaces with React, Next.js, TypeScript, and Tailwind CSS with disciplined state management.',
     },
     {
       icon: Clock,
-      title: "Digital Productivity",
-      description: "Obsessed with optimizing workflows, automated task pipelines, and digital systems that maximize output and study efficiency."
+      title: 'Productivity Engineering',
+      description:
+        'Designing low-friction task triage, scheduling constraints, and workflow automation systems backed by automated test suites.',
     },
     {
       icon: Target,
-      title: "Practical Engineering",
-      description: "Believing that true understanding comes from writing code, testing ideas in production, and iterating on feedback."
-    }
+      title: 'Production Iteration',
+      description:
+        'Shipping end-to-end deployments on Vercel, verifying edge cases with automated tests, and refining interfaces for clarity.',
+    },
   ];
 
   return (
-    <section id="about" className="py-24 relative bg-slate-50/50 dark:bg-slate-900/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header with Viewport Reveal */}
-        <motion.div
-          variants={fadeInUp(24)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 mb-3">
-            <User size={14} />
-            <span>Discover My Story</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-            About Me
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-brand-500 to-brand-secondary mx-auto mt-3 rounded-full"></div>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            A student developer dedicated to mastering technology, building software, and creating value.
-          </p>
-        </motion.div>
-
-        {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Visual Introduction & Key Quick Facts */}
+    <section
+      id="about"
+      className="bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] py-20 sm:py-24 border-t border-black/[0.05] dark:border-white/[0.06]"
+    >
+      <div className="max-w-[980px] mx-auto px-5 sm:px-6">
+        {/* Two-Column Executive Bio & Credentials */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <motion.div
-            variants={fadeInUp(24)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            className="lg:col-span-5 space-y-6"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-5"
           >
-            
-            {/* Main Bio Card */}
-            <div className="rounded-2xl p-6 sm:p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-all duration-300">
+            <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#6e6e73] dark:text-[#86868b]">
+              Background
+            </p>
+            <h2 className="mt-2 text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.08]">
+              Engineering with clarity and purpose.
+            </h2>
 
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 rounded-2xl bg-brand-600 flex items-center justify-center text-white font-bold text-xl shadow-md cursor-default">
-                  DK
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-xl text-slate-900 dark:text-white">
-                    {personalInfo.name}
-                  </h3>
-                  <p className="text-sm text-brand-600 dark:text-brand-400 font-medium">
-                    {personalInfo.role} • {personalInfo.college}
-                  </p>
-                </div>
+            <div className="mt-6 space-y-3 text-[13px] text-[#6e6e73] dark:text-[#a1a1a6]">
+              <div className="flex items-center gap-2.5">
+                <GraduationCap size={16} className="text-[#0071e3] shrink-0" />
+                <span>{personalInfo.college} · B.Tech CSE (2026–2030)</span>
               </div>
-
-              {/* Bio Narrative */}
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                {personalInfo.shortBio}
-              </p>
-
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm border-t border-slate-100 dark:border-slate-800 pt-4">
-                {personalInfo.extendedBio}
-              </p>
-
-              {/* Quick Meta List */}
-              <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                  <MapPin size={16} className="text-rose-500 shrink-0" />
-                  <span>Jaipur, Rajasthan</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                  <GraduationCap size={16} className="text-brand-500 shrink-0" />
-                  <span>JECRC University</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                  <Sparkles size={16} className="text-amber-500 shrink-0" />
-                  <span>AI & Web Dev</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                  <CheckCircle2 size={16} className="text-emerald-500 shrink-0" />
-                  <span>Project Ready</span>
-                </div>
+              <div className="flex items-center gap-2.5">
+                <MapPin size={16} className="text-[#0071e3] shrink-0" />
+                <span>{personalInfo.location}</span>
               </div>
-
             </div>
-
-            {/* Student Mindset Banner */}
-            <motion.div 
-              whileHover={{ scale: 1.01 }}
-              className="p-4 rounded-xl bg-gradient-to-r from-brand-600/10 via-indigo-600/10 to-transparent border border-brand-500/20 flex items-center gap-3"
-            >
-              <div className="p-2 rounded-lg bg-brand-500 text-white shrink-0">
-                <HeartHandshake size={20} />
-              </div>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                <span className="font-semibold text-brand-600 dark:text-brand-400">Collaborative Spirit:</span> Eager to connect with fellow developers, participate in hackathons, and contribute to innovative initiatives.
-              </p>
-            </motion.div>
-
           </motion.div>
 
-          {/* Right Column: Pillars of Interest & Activity */}
-          <div className="lg:col-span-7">
-            <motion.div 
-              variants={fadeInUp(20)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="space-y-4 mb-8"
-            >
-              <h3 className="text-2xl font-bold font-heading text-slate-900 dark:text-white">
-                What Drives Me
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base">
-                As a computer science student at JECRC University, my daily focus revolves around these four strategic pillars:
-              </p>
-            </motion.div>
-
-            <motion.div 
-              variants={staggerContainer(0.08)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-            >
-              {pillars.map((pillar, index) => {
-                const IconComponent = pillar.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    variants={fadeInUp(20)}
-                    whileHover={{ y: -6 }}
-                    transition={{ duration: 0.25 }}
-                    className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl transition-all duration-300 group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-brand-500/10 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
-                      <IconComponent size={24} />
-                    </div>
-                    <h4 className="font-heading font-bold text-lg text-slate-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">
-                      {pillar.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-
-            {/* University Learning Quote */}
-            <motion.div 
-              variants={fadeInUp(16)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="mt-6 p-5 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-start gap-4"
-            >
-              <span className="text-3xl text-brand-500 font-serif leading-none">“</span>
-              <p className="text-xs sm:text-sm italic text-slate-700 dark:text-slate-300 leading-relaxed">
-                Technology is at its best when it solves real human friction. As a student in Jaipur, I aim to merge solid algorithmic foundations with intuitive design to build products that make a tangible difference.
-              </p>
-            </motion.div>
-
-          </div>
-
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="lg:col-span-7 space-y-4 text-[15px] sm:text-[16px] leading-relaxed text-[#424245] dark:text-[#d1d1d6]"
+          >
+            <p>{personalInfo.shortBio}</p>
+            <p>{personalInfo.extendedBio}</p>
+          </motion.div>
         </div>
 
-        {/* Coding & Problem Solving Profiles Section */}
-        <motion.div
-          variants={fadeInUp(24)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="mt-20 pt-16 border-t border-slate-200 dark:border-slate-800"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        {/* 4 Engineering Principles */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                className="rounded-2xl bg-[#f5f5f7] dark:bg-[#161617] p-6 sm:p-7 border border-black/[0.04] dark:border-white/[0.07]"
+              >
+                <Icon size={20} className="text-[#0071e3]" strokeWidth={1.75} />
+                <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.015em]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1.5 text-[13px] sm:text-[14px] leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
+                  {pillar.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Coding Profiles Directory */}
+        <div className="mt-14 pt-12 border-t border-black/[0.06] dark:border-white/[0.08]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 mb-2">
-                <Terminal size={14} />
-                <span>Problem Solving & Repositories</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 dark:text-white">
-                Coding Profiles
+              <h3 className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.02em]">
+                Developer Profiles
               </h3>
+              <p className="text-xs sm:text-sm text-[#6e6e73] dark:text-[#86868b]">
+                Consistent practice in Data Structures, Algorithms, and Open Source repositories.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md">
-              Continuous practice in Data Structures, Algorithms, and production development.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {codingProfiles.map((profile) => (
-              <motion.a
+              <a
                 key={profile.name}
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ y: -6, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group relative p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 dark:hover:border-brand-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl bg-[#f5f5f7] dark:bg-[#161617] p-5 border border-black/[0.04] dark:border-white/[0.07] hover:border-[#0071e3]/40 transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span 
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider text-white"
-                      style={{ backgroundColor: profile.color }}
-                    >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-[#6e6e73] dark:text-[#86868b]">
                       {profile.badge}
                     </span>
-                    <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:text-brand-500 group-hover:bg-brand-500/10 transition-colors">
-                      <ArrowUpRight size={16} />
-                    </div>
+                    <ArrowUpRight
+                      size={15}
+                      className="text-[#86868b] group-hover:text-[#0071e3] transition-colors"
+                    />
                   </div>
-
-                  <h4 className="text-lg font-bold font-heading text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">
+                  <h4 className="mt-3 text-[16px] font-semibold tracking-[-0.01em] group-hover:text-[#0066cc] dark:group-hover:text-[#2997ff] transition-colors">
                     {profile.name}
                   </h4>
-                  <div className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                  <div className="text-xs font-mono text-[#6e6e73] dark:text-[#86868b] mt-0.5">
                     @{profile.username}
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
-                  <span>{profile.role}</span>
-                  <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-400 group-hover:underline">
-                    View &rarr;
-                  </span>
+                <div className="mt-4 pt-3 border-t border-black/[0.05] dark:border-white/[0.07] text-[12px] text-[#6e6e73] dark:text-[#a1a1a6]">
+                  {profile.role}
                 </div>
-              </motion.a>
+              </a>
             ))}
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </section>
   );

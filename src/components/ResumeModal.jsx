@@ -281,8 +281,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                   github.com/{personalInfo.github}
                 </a>
                 <span className="text-slate-400 print:text-black">•</span>
-                <a href="https://deepak-builds-26.vercel.app" target="_blank" rel="noreferrer" className="text-brand-600 dark:text-brand-400 hover:underline print:text-black">
-                  deepak-builds-26.vercel.app
+                <a href="https://er-deepak-kmt.vercel.app" target="_blank" rel="noreferrer" className="text-brand-600 dark:text-brand-400 hover:underline print:text-black">
+                  er-deepak-kmt.vercel.app
                 </a>
               </div>
             </div>

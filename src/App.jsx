@@ -1,11 +1,11 @@
-
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
+import FlagshipShowcase from './components/FlagshipShowcase';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import About from './components/About';
+import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -17,6 +17,7 @@ import { useTheme } from './context/ThemeContext';
 export default function App() {
   const { darkMode, setDarkMode } = useTheme();
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const [showWelcome, setShowWelcome] = useState(() => {
     try {
@@ -36,14 +37,8 @@ export default function App() {
 
   // Control welcome-screen styling
   useEffect(() => {
-    document.documentElement.classList.toggle(
-      'welcome-active',
-      showWelcome
-    );
-    document.body.classList.toggle(
-      'welcome-active',
-      showWelcome
-    );
+    document.documentElement.classList.toggle('welcome-active', showWelcome);
+    document.body.classList.toggle('welcome-active', showWelcome);
   }, [showWelcome]);
 
   // Load DEONIKA after the welcome screen finishes
@@ -53,7 +48,6 @@ export default function App() {
     const configUrl =
       'https://files.bpcontent.cloud/2026/10/14/16/20261014164838-W6FTKTBM.js';
 
-    // Avoid loading the new chatbot more than once
     if (document.getElementById('botpress-config-script')) return;
 
     const loadConfig = () => {
@@ -73,23 +67,17 @@ export default function App() {
     if (window.botpress) {
       loadConfig();
     } else if (existingInjector) {
-      existingInjector.addEventListener('load', loadConfig, {
-        once: true
-      });
+      existingInjector.addEventListener('load', loadConfig, { once: true });
     } else {
       const injectScript = document.createElement('script');
       injectScript.id = 'botpress-inject-script';
-      injectScript.src =
-        'https://cdn.botpress.cloud/webchat/v5.0/inject.js';
+      injectScript.src = 'https://cdn.botpress.cloud/webchat/v5.0/inject.js';
       injectScript.async = true;
       injectScript.onload = loadConfig;
       document.body.appendChild(injectScript);
     }
 
-    return () => {
-      // Keep the loaded chatbot scripts in place.
-      // This prevents unnecessary reinjection during React updates.
-    };
+    return () => {};
   }, [showWelcome]);
 
   // Hide the chatbot while the resume modal is open
@@ -114,7 +102,7 @@ export default function App() {
       '[class*="botpress"]',
       '[id*="botpress"]',
       'iframe[title*="chat" i]',
-      'iframe[src*="botpress" i]'
+      'iframe[src*="botpress" i]',
     ];
 
     const setBotpressVisibility = (visible) => {
@@ -161,7 +149,6 @@ export default function App() {
   useEffect(() => {
     if (showWelcome) return;
 
-    let timerStarted = false;
     let autoHideTimer = null;
     let hideAnimationTimer = null;
     let observer = null;
@@ -184,7 +171,6 @@ export default function App() {
 
       previewEl.querySelectorAll('.bpMessagePreviewDescription, p').forEach(cleanSecondsText);
 
-      timerStarted = true;
       previewEl.setAttribute('data-timer-started', 'true');
 
       autoHideTimer = setTimeout(() => {
@@ -200,9 +186,11 @@ export default function App() {
         previewEl.style.pointerEvents = 'none';
         hideAnimationTimer = setTimeout(() => {
           previewEl.style.display = 'none';
-          // Stop all observers/intervals once hidden
           observer?.disconnect();
-          if (intervalId) { clearInterval(intervalId); intervalId = null; }
+          if (intervalId) {
+            clearInterval(intervalId);
+            intervalId = null;
+          }
         }, 600);
       }, 7000);
     };
@@ -212,22 +200,25 @@ export default function App() {
       hosts.forEach((host) => {
         const root = host.shadowRoot;
         if (!root) return;
-        root.querySelectorAll('.bpMessagePreview, [data-name="message-preview"], .bpMessagePreviewContainer, .bpFABMessagePreview')
+        root
+          .querySelectorAll('.bpMessagePreview, [data-name="message-preview"], .bpMessagePreviewContainer, .bpFABMessagePreview')
           .forEach((el) => handlePreviewElement(el, root));
         root.querySelectorAll('.bpMessagePreviewDescription').forEach(cleanSecondsText);
       });
-      document.querySelectorAll('.bpMessagePreview, [data-name="message-preview"], .bpMessagePreviewContainer')
+      document
+        .querySelectorAll('.bpMessagePreview, [data-name="message-preview"], .bpMessagePreviewContainer')
         .forEach((el) => handlePreviewElement(el, document));
     };
 
-    // Use MutationObserver to react to DOM changes instead of constant polling
     observer = new MutationObserver(scanForPreview);
     observer.observe(document.body, { childList: true, subtree: true });
 
-    // One short-lived interval as a fallback for Shadow DOM (stops after 10s)
     intervalId = setInterval(scanForPreview, 300);
     const stopFallback = setTimeout(() => {
-      if (intervalId) { clearInterval(intervalId); intervalId = null; }
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
     }, 10000);
 
     return () => {
@@ -240,32 +231,35 @@ export default function App() {
   }, [showWelcome]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col font-sans selection:bg-brand-500 selection:text-white">
-      {showWelcome && (
-        <WelcomeAnimation onComplete={handleWelcomeComplete} />
-      )}
+    <div className="min-h-screen bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] transition-colors duration-300 flex flex-col font-sans selection:bg-[#0071e3] selection:text-white">
+      {showWelcome && <WelcomeAnimation onComplete={handleWelcomeComplete} />}
 
-      <div
-        id="portfolio-website-content"
-        className="flex flex-col min-h-screen flex-1"
-      >
+      <div id="portfolio-website-content" className="flex flex-col min-h-screen flex-1">
         <Navbar
           darkMode={darkMode}
           setDarkMode={setDarkMode}
           onOpenResume={() => setIsResumeOpen(true)}
+          onSelectProject={setSelectedProject}
         />
 
         <main className="flex-1">
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
+          <FlagshipShowcase onSelectProject={setSelectedProject} />
+          <Projects
+            selectedProject={selectedProject}
+            setSelectedProject={setSelectedProject}
+          />
+          <Skills />
           <About />
           <Education />
-          <Skills />
-          <Projects />
           <Achievements />
           <Contact />
         </main>
 
-        <Footer />
+        <Footer
+          onOpenResume={() => setIsResumeOpen(true)}
+          onSelectProject={setSelectedProject}
+        />
       </div>
 
       <ResumeModal

@@ -8,6 +8,22 @@ export default {
   theme: {
     extend: {
       colors: {
+        apple: {
+          bg: '#ffffff',
+          gray: '#f5f5f7',
+          'gray-2': '#fbfbfd',
+          dark: '#1d1d1f',
+          'dark-2': '#161617',
+          'dark-3': '#2d2d2f',
+          muted: '#6e6e73',
+          'muted-light': '#86868b',
+          border: '#d2d2d7',
+          'border-dark': '#424245',
+          blue: '#0071e3',
+          'blue-hover': '#0077ed',
+          'blue-link': '#0066cc',
+          'blue-dark': '#2997ff',
+        },
         brand: {
           50: 'rgb(var(--brand-50) / <alpha-value>)',
           100: 'rgb(var(--brand-100) / <alpha-value>)',
@@ -23,35 +39,43 @@ export default {
           secondary: 'rgb(var(--brand-secondary) / <alpha-value>)',
           'secondary-light': 'rgb(var(--brand-secondary-light) / <alpha-value>)',
         },
-        accent: {
-          purple: '#8b5cf6',
-          cyan: '#06b6d4',
-          emerald: '#10b981',
-          amber: '#f59e0b',
-          rose: '#f43f5e',
-        }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        heading: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Text"',
+          '"SF Pro Display"',
+          'Inter',
+          '"Helvetica Neue"',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        heading: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Display"',
+          '"SF Pro Text"',
+          'Inter',
+          '"Helvetica Neue"',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: ['"SF Mono"', '"JetBrains Mono"', 'Menlo', 'monospace'],
       },
       animation: {
         'float': 'float 6s ease-in-out infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'gradient': 'gradient 8s linear infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
-        gradient: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        }
-      }
+      },
     },
   },
   plugins: [],
-}
+};

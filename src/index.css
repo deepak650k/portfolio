@@ -3,97 +3,92 @@
 @tailwind utilities;
 
 :root {
-  /* Default: Enterprise Sapphire */
+  /* Apple Blue Tokens mapped to brand variables for seamless compatibility */
   --brand-50: 239 246 255;
   --brand-100: 219 234 254;
   --brand-200: 191 219 254;
   --brand-300: 147 197 253;
-  --brand-400: 96 165 250;
-  --brand-500: 37 99 235;
-  --brand-600: 29 78 216;
-  --brand-700: 30 64 175;
-  --brand-800: 30 58 138;
-  --brand-900: 23 37 84;
-  --brand-950: 10 21 53;
+  --brand-400: 41 151 255;
+  --brand-500: 0 113 227;
+  --brand-600: 0 102 204;
+  --brand-700: 0 85 179;
+  --brand-800: 0 68 148;
+  --brand-900: 0 51 115;
+  --brand-950: 0 31 74;
 
-  --brand-secondary: 79 70 229;
-  --brand-secondary-light: 99 102 241;
-  --brand-glow: 37, 99, 235;
+  --brand-secondary: 41 151 255;
+  --brand-secondary-light: 90 200 250;
+  --brand-glow: 0, 113, 227;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-  }
-  
-  body {
-    @apply font-sans bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Custom scrollbar */
+  body {
+    @apply font-sans bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] antialiased overflow-x-hidden transition-colors duration-300;
+  }
+
+  /* Subtle Apple-style scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #090d16;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: rgba(134, 134, 139, 0.35);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--brand-500));
+    background: rgba(134, 134, 139, 0.6);
   }
 }
 
-/* Glassmorphism helpers */
-.glass-card {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Apple Intelligence signature text gradient */
+.apple-intelligence-text {
+  background: linear-gradient(
+    90deg,
+    #2997ff 0%,
+    #9f6eff 35%,
+    #ff5e8a 68%,
+    #ff9f43 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.glass-card-light {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+.apple-intelligence-glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 50%,
+    rgba(41, 151, 255, 0.22) 0%,
+    rgba(159, 110, 255, 0.16) 40%,
+    rgba(255, 94, 138, 0.08) 70%,
+    transparent 100%
+  );
 }
 
-.glow-pill {
-  box-shadow: 0 0 20px -3px rgba(var(--brand-glow), 0.35);
+/* Apple Titanium Gradient */
+.apple-titanium-text {
+  background: linear-gradient(180deg, #ffffff 0%, #c8c8cd 65%, #8e8e93 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* Dynamic theme ambient glow */
-.ambient-glow-theme {
-  background: radial-gradient(circle, rgba(var(--brand-glow), 0.16) 0%, rgba(var(--brand-glow), 0) 70%);
+/* Hide scrollbars inside horizontal Apple carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-/* Dot grid background pattern */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.dark .bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-:not(.dark) .bg-dot-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Shimmer animation for metallic gradients */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-shimmer {
-  animation: shimmer 3.5s linear infinite;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Hide Botpress chatbot completely while welcome screen is active */
@@ -162,7 +157,6 @@ body.resume-modal-open iframe {
    PRINT STYLES FOR RESUME (Clean 1-Page PDF / Paper export)
    ========================================================== */
 @media print {
-  /* Suppress browser default header (title, date) and footer (URL, page number) */
   @page {
     size: A4 portrait;
     margin: 0mm !important;
@@ -176,7 +170,6 @@ body.resume-modal-open iframe {
     margin: 0mm !important;
   }
 
-  /* 1. Hide the entire 13-page website completely when resume modal is open */
   body.resume-modal-open #portfolio-website-content,
   body.resume-modal-open header,
   body.resume-modal-open footer,
@@ -193,7 +186,6 @@ body.resume-modal-open iframe {
     visibility: hidden !important;
   }
 
-  /* 2. COMPLETELY HIDE CHATBOT LOGO, FLOATING WIDGETS & IFRAMES & ANY NON-ROOT NODES */
   body > :not(#root),
   botpress-webchat,
   bp-widget,
@@ -235,7 +227,6 @@ body.resume-modal-open iframe {
     transform: scale(0) !important;
   }
 
-  /* 3. Reset document root to clean printable white page */
   html,
   body {
     background: #ffffff !important;
@@ -252,7 +243,6 @@ body.resume-modal-open iframe {
     print-color-adjust: exact !important;
   }
 
-  /* 4. Transform modal backdrop from fixed screen overlay to flat print page */
   .resume-modal-backdrop {
     position: static !important;
     display: block !important;
@@ -292,7 +282,6 @@ body.resume-modal-open iframe {
     display: none !important;
   }
 
-  /* 5. Ensure resume sheet has internal margin, filling exactly 1 page */
   .printable-resume-sheet {
     display: block !important;
     width: 100% !important;
@@ -311,7 +300,6 @@ body.resume-modal-open iframe {
     page-break-inside: avoid !important;
   }
 
-  /* 6. Typography and contrast for clear physical printout & 100% ATS readability */
   .printable-resume-sheet * {
     color: #000000 !important;
     border-color: #000000 !important;
@@ -332,4 +320,3 @@ body.resume-modal-open iframe {
     color: #000000 !important;
   }
 }
-

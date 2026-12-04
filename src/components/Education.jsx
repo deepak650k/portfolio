@@ -1,203 +1,125 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  GraduationCap, 
-  Calendar, 
-  MapPin, 
-  BookOpen, 
-  CheckCircle, 
-  BrainCircuit, 
-  Binary, 
-  Terminal, 
-  Database, 
-  Award,
-  Globe2
-} from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, CheckCircle2, BrainCircuit, Binary, Globe2, Terminal, Database, BookOpen } from 'lucide-react';
 import { educationData } from '../data/portfolioData';
-import { fadeInUp, staggerContainer, defaultViewport } from '../utils/motion';
 
 export default function Education() {
   const edu = educationData[0];
 
   const learningAreas = [
     {
-      title: "Artificial Intelligence & ML",
+      title: 'Artificial Intelligence & ML',
       icon: BrainCircuit,
-      desc: "Neural network principles, predictive modeling, machine learning workflows, and generative AI systems."
+      desc: 'Neural network fundamentals, predictive modeling, and generative AI workflows.',
     },
     {
-      title: "Data Structures & Algorithms (DSA)",
+      title: 'Data Structures & Algorithms',
       icon: Binary,
-      desc: "Problem solving, algorithm optimization, arrays, linked lists, trees, graphs, and time/space complexity."
+      desc: 'Algorithmic complexity, trees, graphs, dynamic programming, and problem solving.',
     },
     {
-      title: "Modern Web Engineering",
+      title: 'Modern Web Engineering',
       icon: Globe2,
-      desc: "Component design, responsive UI development, React, asynchronous JavaScript, and REST APIs."
+      desc: 'Component design, React, asynchronous JavaScript, and RESTful API integration.',
     },
     {
-      title: "Python Programming",
+      title: 'Python Programming',
       icon: Terminal,
-      desc: "Object-oriented programming, data structures, scripting, algorithm design, and automation modules."
+      desc: 'Object-oriented design, data scripting, automation, and core libraries.',
     },
     {
-      title: "Database Management & SQL",
+      title: 'Database Management & SQL',
       icon: Database,
-      desc: "Relational database concepts, SQL queries, normalization, data integrity, and NoSQL storage fundamentals."
+      desc: 'Relational modeling, normalization, SQL querying, and storage fundamentals.',
     },
     {
-      title: "Digital Productivity & Systems",
+      title: 'Developer Systems & Git',
       icon: BookOpen,
-      desc: "Version control with Git, command-line proficiency, project management, and developer workflow design."
-    }
+      desc: 'Version control workflows, CLI tooling, and structured engineering documentation.',
+    },
   ];
 
   return (
-    <section id="education" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header with Viewport Reveal */}
+    <section
+      id="education"
+      className="bg-[#f5f5f7] dark:bg-[#161617] text-[#1d1d1f] dark:text-[#f5f5f7] py-20 sm:py-24 border-t border-black/[0.05] dark:border-white/[0.06]"
+    >
+      <div className="max-w-[980px] mx-auto px-5 sm:px-6">
         <motion.div
-          variants={fadeInUp(24)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="text-center max-w-3xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45 }}
+          className="text-center max-w-2xl mx-auto mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 bg-brand-500/10 mb-3">
-            <GraduationCap size={14} />
-            <span>Academic Background</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-slate-900 dark:text-white tracking-tight">
-            Education
+          <p className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.12em] text-[#6e6e73] dark:text-[#86868b]">
+            Academic Foundation
+          </p>
+          <h2 className="mt-2 text-[32px] sm:text-[44px] font-semibold tracking-[-0.03em] leading-[1.08]">
+            {edu.institution}.
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-brand-500 to-brand-secondary mx-auto mt-3 rounded-full"></div>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            My formal engineering foundation and specialized areas of study at university.
+          <p className="mt-2 text-[15px] sm:text-[17px] text-[#6e6e73] dark:text-[#a1a1a6]">
+            {edu.degree} in Computer Science &amp; Engineering · {edu.period}
           </p>
         </motion.div>
 
-        {/* Education Highlight Card */}
-        <motion.div
-          variants={fadeInUp(24)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="max-w-4xl mx-auto"
-        >
-          <div className="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 sm:p-10 transition-all hover:shadow-2xl">
-            
-            {/* Top decorative accent ribbon */}
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-500 via-brand-secondary to-brand-400"></div>
-
-            {/* University & Degree Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-start sm:items-center gap-4">
-                <motion.div 
-                  whileHover={{ scale: 1.08, rotate: 5 }}
-                  transition={{ duration: 0.2 }}
-                  className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-secondary text-white flex items-center justify-center shrink-0 shadow-lg shadow-brand-500/25 cursor-default"
-                >
-                  <GraduationCap size={32} />
-                </motion.div>
-                <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 mb-1">
-                    <span>{edu.status}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold font-heading text-slate-900 dark:text-white">
-                    {edu.degree}
-                  </h3>
-                  <div className="text-base font-semibold text-brand-600 dark:text-brand-400">
-                    {edu.institution}
-                  </div>
-                </div>
+        <div className="rounded-[24px] bg-white dark:bg-[#1d1d1f] border border-black/[0.05] dark:border-white/[0.08] p-6 sm:p-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
+            <div className="flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] flex items-center justify-center shrink-0">
+                <GraduationCap size={22} />
               </div>
-
-              <div className="flex flex-col sm:items-end gap-1.5 font-medium text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                <div className="flex items-center gap-1.5">
-                  <Calendar size={15} className="text-brand-500" />
-                  <span>{edu.period}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={15} className="text-rose-500" />
-                  <span>{edu.location}</span>
+              <div>
+                <h3 className="text-lg font-semibold tracking-[-0.015em]">
+                  {edu.degree}
+                </h3>
+                <div className="text-sm text-[#0066cc] dark:text-[#2997ff]">
+                  {edu.institution} · {edu.status}
                 </div>
               </div>
             </div>
 
-            {/* Description */}
-            <div className="py-6">
-              <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                {edu.description}
-              </p>
+            <div className="flex flex-wrap sm:flex-col sm:items-end gap-2 sm:gap-1 text-xs text-[#6e6e73] dark:text-[#86868b]">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar size={13} /> {edu.period}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={13} /> {edu.location}
+              </span>
             </div>
-
-            {/* Relevant Learning Areas Section */}
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2 mb-6">
-                <BookOpen size={18} className="text-brand-500" />
-                <h4 className="text-lg font-bold font-heading text-slate-900 dark:text-white">
-                  Relevant Learning Areas & Core Coursework
-                </h4>
-              </div>
-
-              <motion.div 
-                variants={staggerContainer(0.06)}
-                initial="hidden"
-                whileInView="visible"
-                viewport={defaultViewport}
-                className="grid grid-cols-1 md:grid-cols-2 gap-4"
-              >
-                {learningAreas.map((area, index) => {
-                  const Icon = area.icon;
-                  return (
-                    <motion.div
-                      key={index}
-                      variants={fadeInUp(16)}
-                      whileHover={{ scale: 1.02, y: -2 }}
-                      transition={{ duration: 0.2 }}
-                      className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 hover:border-brand-500/40 dark:hover:border-brand-500/40 transition-all duration-200 flex items-start gap-3.5"
-                    >
-                      <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm border border-slate-200/50 dark:border-slate-700/50 shrink-0">
-                        <Icon size={18} />
-                      </div>
-                      <div>
-                        <h5 className="font-semibold text-sm text-slate-900 dark:text-white mb-1">
-                          {area.title}
-                        </h5>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                          {area.desc}
-                        </p>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
-            </div>
-
-            {/* University Journey Highlights */}
-            <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 -mx-6 sm:-mx-10 -mb-6 sm:-mb-10 p-6 sm:p-8">
-              <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
-                <Award size={14} className="text-amber-500" />
-                <span>Academic Milestones & Highlights</span>
-              </h5>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {edu.highlights.map((highlight, index) => (
-                  <motion.div 
-                    key={index} 
-                    whileHover={{ x: 2 }}
-                    className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300"
-                  >
-                    <CheckCircle size={15} className="text-emerald-500 shrink-0 mt-0.5" />
-                    <span>{highlight}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
           </div>
-        </motion.div>
 
+          <p className="mt-6 text-[14px] sm:text-[15px] leading-relaxed text-[#424245] dark:text-[#d1d1d6]">
+            {edu.description}
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {learningAreas.map((area) => {
+              const Icon = area.icon;
+              return (
+                <div
+                  key={area.title}
+                  className="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.06]"
+                >
+                  <Icon size={17} className="text-[#0071e3]" />
+                  <h4 className="mt-3 text-sm font-semibold">{area.title}</h4>
+                  <p className="mt-1 text-xs leading-relaxed text-[#6e6e73] dark:text-[#a1a1a6]">
+                    {area.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-black/[0.06] dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {edu.highlights.map((h) => (
+              <div key={h} className="flex items-start gap-2 text-xs text-[#424245] dark:text-[#d1d1d6]">
+                <CheckCircle2 size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <span>{h}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

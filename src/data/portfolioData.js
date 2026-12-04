@@ -138,7 +138,7 @@ export const projectsData = [
     technologies: ["React", "Vite", "Tailwind CSS", "Framer Motion", "JavaScript"],
     featured: true,
     github: "https://github.com/deepak650k/Portfolio",
-    demo: "https://deepak-builds-26.vercel.app",
+    demo: "https://er-deepak-kmt.vercel.app",
     metrics: "100% Responsive • 12 Curated Themes • 60 FPS Smooth Scroll",
     features: [
       "Interactive 12-theme dynamic switcher with persistent state",
@@ -156,7 +156,7 @@ export const projectsData = [
     technologies: ["Botpress", "React", "JavaScript", "Generative AI", "Webhooks", "REST APIs"],
     featured: true,
     github: "https://github.com/deepak650k/AI-Chatbot",
-    demo: "https://deepak-builds-26.vercel.app",
+    demo: "https://er-deepak-kmt.vercel.app",
     metrics: "Sub-Second Latency • Multi-Turn Dialogue • 98% Intent Accuracy",
     features: [
       "Engineered context-aware multi-turn dialog flows and intent-driven response routing",
